@@ -1,0 +1,41 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out sample connector
+        uses: actions/checkout@v4
+        with:
+          path: imrabo/sample-connector
+      - name: Check out Connector SDK
+        uses: actions/checkout@v4
+        with:
+          repository: imrabo/connector-sdk
+          ref: main
+          path: imrabo/connector-sdk
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10.34.10
+      - name: Install and build Connector SDK
+        working-directory: imrabo/connector-sdk
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm build
+      - name: Install sample dependencies
+        working-directory: imrabo/sample-connector
+        run: pnpm install --frozen-lockfile
+      - name: Validate sample
+        working-directory: imrabo/sample-connector
+        run: pnpm check

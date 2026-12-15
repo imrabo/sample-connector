@@ -1,0 +1,31 @@
+{
+  "name": "@imrabo/sample-connector",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Starter connector demonstrating the ImRabo Connector SDK",
+  "license": "MIT",
+  "type": "module",
+  "packageManager": "pnpm@10.34.10",
+  "engines": {
+    "node": ">=22.14.0"
+  },
+  "scripts": {
+    "sdk:build": "corepack pnpm@10.34.10 --dir ../connector-sdk build",
+    "build": "corepack pnpm@10.34.10 sdk:build && tsup",
+    "typecheck": "corepack pnpm@10.34.10 sdk:build && tsc --noEmit",
+    "test": "corepack pnpm@10.34.10 sdk:build && vitest run",
+    "check": "corepack pnpm@10.34.10 format:check && corepack pnpm@10.34.10 typecheck && corepack pnpm@10.34.10 test && corepack pnpm@10.34.10 build",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "dependencies": {
+    "@imrabo/connector-sdk": "link:../connector-sdk/packages/sdk"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "prettier": "^3.7.0",
+    "tsup": "^8.5.0",
+    "typescript": "^5.9.0",
+    "vitest": "^4.0.0"
+  }
+}
